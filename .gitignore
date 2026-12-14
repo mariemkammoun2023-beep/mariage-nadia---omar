@@ -1,0 +1,28 @@
+# Backend
+Code.gs
+*.gs
+
+# Secrets
+.env
+.env.*
+credentials.json
+service-account.json
+secrets.json
+*.pem
+*.key
+
+# Guest data
+guests.csv
+rsvp.csv
+*.xlsx
+
+# Archives
+*.zip
+
+# IDE
+.vscode/
+.idea/
+
+# System
+.DS_Store
+Thumbs.db

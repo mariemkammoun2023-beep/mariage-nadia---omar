@@ -1,0 +1,170 @@
+* { box-sizing: border-box; }
+:root { --burgundy: #681d30; --background: #f7f2e9; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: var(--background); color: var(--burgundy); font-family: Georgia, serif; }
+.invitation-scene { width: min(92vw, 540px, 53svh); text-align: center; }
+.envelope-stage { position: relative; width: 100%; aspect-ratio: 456 / 760; overflow: hidden; isolation: isolate; container-type: inline-size; }
+.envelope { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: block; pointer-events: none; }
+.back { z-index: 1; }
+.front { z-index: 3; }
+/* Same original flap, hinged at the original envelope seam (y = 511). */
+.flap { position: absolute; left: 0; bottom: 32.763158%; width: 100%; height: 25.526316%; z-index: 4; transform-origin: 50% 100%; transform: perspective(1000px) rotateX(-180deg); transition: transform 1.15s cubic-bezier(.4,0,.22,1); pointer-events: none; }
+.flap img { display: block; width: 100%; height: 100%; }
+.envelope-stage.flap-open .flap { transform: perspective(1000px) rotateX(0deg); }
+.envelope-stage.flap-settled .flap { z-index: 1; }
+.paper { position: absolute; left: 12.5%; width: 75%; top: 80%; z-index: 2; transition: top 2s cubic-bezier(.22,.72,.25,1); }
+/* Original ivory JPG, byte-for-byte; no filter, brightness or opacity adjustment. */
+.paper > img { width: 100%; height: auto; display: block; }
+.envelope-stage.open .paper { top: 6.973684%; }
+.open-envelope { position: absolute; inset: 67.236842% 0 0; z-index: 5; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.open-envelope:disabled { pointer-events: none; }
+.open-envelope:focus-visible { outline: 2px solid var(--burgundy); outline-offset: -3px; }
+.wax-seal { position: absolute; left: 50%; top: 74%; width: 19%; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 3px 3px #21070b70); transition: transform .25s ease; pointer-events: none; }
+@media (hover:hover) { .open-envelope:not(:disabled):hover .wax-seal { transform: translate(-50%,-50%) scale(1.045); } }
+.envelope-stage.unsealed .wax-seal { animation: release-seal .65s cubic-bezier(.35,.02,.3,1) both; }
+@keyframes release-seal {
+  0% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+  24% { transform: translate(-50%,-50%) scale(.91) rotate(-4deg); opacity: 1; }
+  52% { transform: translate(-50%,-56%) scale(1.045) rotate(5deg); opacity: 1; }
+  100% { transform: translate(-50%,-16%) scale(.86) rotate(10deg); opacity: 0; }
+}
+/* Editable typesetting, based on the supplied Nadia & Omar invitation. */
+.invitation-text {
+  position: absolute; inset: 0; opacity: 0; visibility: hidden;
+  transition: opacity .65s ease; color: #741c23; text-align: center;
+  font-family: "Baskerville", "Times New Roman", Georgia, serif;
+  font-weight: 400; line-height: 1.28; pointer-events: none;
+}
+.invitation-text.visible { opacity: 1; visibility: visible; }
+.invitation-text p, .invitation-text h1 { margin: 0; font-weight: 400; }
+.invitation-text p, .name, .couple-link, .botanical {
+  position: absolute; left: 50%; transform: translate(-50%, -50%);
+}
+.families, .invitation-line, .wedding-details { width: 76%; text-transform: uppercase; letter-spacing: .065em; }
+.families { top: 25.5%; font-size: 2.67cqw; }
+.couple { position: absolute; inset: 0; }
+.name { font-size: 5.65cqw; text-transform: uppercase; letter-spacing: .095em; line-height: 1; }
+.bride { top: 33%; }
+.groom { top: 44.5%; }
+.couple-link { top: 38.9%; display: flex; align-items: center; justify-content: center; gap: 3cqw; width: 44%; font-size: 5cqw; }
+.couple-link::before, .couple-link::after { content: ""; flex: 1; height: 1px; background: #52784b; }
+.couple-link span, .wedding-date, .closing-line { font-family: "Snell Roundhand", "Apple Chancery", "Segoe Script", "URW Chancery L", Z003, cursive; font-style: italic; font-weight: 400; }
+.invitation-line { top: 52.2%; font-size: 2.7cqw; }
+.wedding-date { top: 59.4%; font-size: 4.3cqw; white-space: nowrap; }
+.wedding-details { top: 66.9%; font-size: 2.24cqw; line-height: 1.42; letter-spacing: .05em; }
+.closing-line { top: 74.1%; font-size: 4.05cqw; white-space: nowrap; }
+.botanical { display: block; height: auto; }
+.botanical-top { top: 17.8%; width: 28%; }
+.botanical-bottom { top: 79.8%; width: 21%; }
+#hint { font-size: 13px; min-height: 1.2em; margin: 13px 0; }
+#hint.quiet { visibility: hidden; }
+#replay { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-decoration: underline; margin: 12px; }
+/* Replay resets immediately to avoid showing a closing flap through the card. */
+.envelope-stage.resetting *, .envelope-stage.resetting .wax-seal { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .flap, .paper, .invitation-text, .wax-seal { transition: none; } .envelope-stage.unsealed .wax-seal { animation: none; opacity: 0; } }
+/* Reserve the replay control space so the envelope never jumps vertically. */
+#replay[hidden] { display: inline-block; visibility: hidden; }
+
+/* Burgundy underlay prevents the light page from bleeding through raster edges. */
+.envelope-stage::before { content: ""; position: absolute; left: .35%; right: .35%; bottom: .12%; height: 32.58%; border-radius: 1px 1px 3px 3px; background: #53101b; z-index: 0; pointer-events: none; }
+
+/* Page layout: preserve the original envelope coordinate system. */
+html { scroll-behavior: smooth; }
+body { display: block; }
+.hero { min-height: 100svh; display: grid; place-items: center; padding: 8px 0; }
+.invitation-scene { position: relative; }
+/* All content is placed in the safe central portion of the original ivory frame.
+   Positions are relative to the paper, font sizes to the fixed envelope width. */
+.families, .invitation-line, .wedding-details { width: 63%; }
+.botanical-top { top: 18%; width: 21%; --reveal-delay: 0ms; }
+.families { top: 26%; font-size: 2.5cqw; --reveal-delay: 250ms; }
+.bride { top: 33%; font-size: 5.7cqw; --reveal-delay: 550ms; }
+.couple-link { top: 39%; width: 39%; font-size: 4.6cqw; --reveal-delay: 850ms; }
+.groom { top: 45%; font-size: 5.7cqw; --reveal-delay: 1150ms; }
+.invitation-line { top: 53%; font-size: 2.5cqw; --reveal-delay: 1450ms; }
+.wedding-date { top: 60%; font-size: 4.1cqw; --reveal-delay: 1750ms; }
+.wedding-details { top: 67.4%; font-size: 2.06cqw; --reveal-delay: 2050ms; }
+.closing-line { top: 74.3%; font-size: 3.85cqw; --reveal-delay: 2350ms; }
+.botanical-bottom { top: 80%; width: 14%; --reveal-delay: 2650ms; }
+.couple-link::before, .couple-link::after { background: #52784b; }
+.invitation-text { transition: none; }
+.invitation-text.visible :is(.botanical,.families,.name,.couple-link,.invitation-line,.wedding-date,.wedding-details,.closing-line) {
+  animation: text-reveal .75s cubic-bezier(.22,.7,.3,1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+@keyframes text-reveal { from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
+.scroll-cue { display: block; color: var(--burgundy); text-decoration: none; font-size: 12px; letter-spacing: .06em; margin: 4px auto 0; }
+.scroll-cue span { display: block; font-size: 20px; margin-top: 2px; }
+.scroll-cue[hidden] { display: block; visibility: hidden; }
+#wedding-content[hidden], #guest-count-field[hidden] { display: none; }
+.details-section { padding: clamp(64px, 10vw, 115px) 22px; text-align: center; scroll-margin-top: 12px; }
+.countdown-section { border-top: 1px solid #b695633b; background: #f1e9db; }
+.eyebrow { font-size: 11px; letter-spacing: .23em; text-transform: uppercase; margin: 0 0 18px; color: #785c3e; }
+.details-section h2 { font-weight: 400; font-size: clamp(28px, 5vw, 48px); line-height: 1.15; margin: 0 0 18px; }
+.section-intro { max-width: 450px; margin: 0 auto 35px; font-size: 15px; line-height: 1.7; color: #6e5148; }
+.countdown-grid { max-width: 600px; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 40px auto 28px; }
+.countdown-grid > div { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 3px; }
+.countdown-grid > div + div { border-left: 1px solid #b695635c; }
+.countdown-grid strong { font-size: clamp(29px, 7vw, 62px); line-height: 1; font-weight: 400; font-variant-numeric: tabular-nums; }
+.countdown-grid span { text-transform: uppercase; font-size: clamp(8px, 2vw, 11px); letter-spacing: .1em; }
+.date-caption { font-size: 13px; color: #6e5148; margin-bottom: 32px; }
+.outline-button, .submit-button { display: inline-block; border: 1px solid var(--burgundy); border-radius: 2px; padding: 14px 24px; text-decoration: none; font: inherit; font-size: 14px; cursor: pointer; }
+.outline-button { color: var(--burgundy); }
+.outline-button:hover { background: #681d30; color: #fff8ee; }
+.rsvp-section { background: var(--background); }
+.rsvp-card { margin: auto; max-width: 590px; border: 1px solid #b6956370; outline: 1px solid #b6956330; outline-offset: -7px; padding: clamp(27px, 5vw, 54px); }
+#rsvp-form { text-align: left; }
+#rsvp-form label, #rsvp-form legend { font-size: 14px; line-height: 1.5; }
+#rsvp-form > label, #guest-count-field > label { display: block; margin: 18px 0 8px; }
+#rsvp-form input:not([type=radio]), #rsvp-form textarea { display: block; width: 100%; padding: 12px; color: var(--burgundy); background: #fffaf35c; border: 1px solid #b4a38f; border-radius: 2px; font: inherit; font-size: 16px; }
+#rsvp-form input:focus, #rsvp-form textarea:focus { outline: 2px solid #a88755; outline-offset: 2px; }
+#rsvp-form fieldset { padding: 0; margin: 23px 0 0; border: 0; }
+.radio-option { display: flex; gap: 10px; align-items: center; margin: 9px 0; cursor: pointer; }
+.radio-option input { accent-color: var(--burgundy); flex: 0 0 auto; }
+.optional { font-size: 12px; color: #786354; }
+.submit-button { background: var(--burgundy); color: #fff8ee; width: 100%; margin-top: 24px; }
+.submit-button:hover { background: #501323; }
+.form-note, .form-status { font-size: 12px; line-height: 1.6; text-align: center; color: #6e5148; }
+.form-status:empty { display: none; }
+.wedding-footer { text-align: center; background: #681d30; color: #f7f2e9; padding: 38px 16px; }
+.wedding-footer p { margin: 0 0 10px; font-size: 28px; }
+.wedding-footer span { font-size: 12px; letter-spacing: .12em; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .invitation-text.visible :is(.botanical,.families,.name,.couple-link,.invitation-line,.wedding-date,.wedding-details,.closing-line) { animation: none; } }
+
+.location-section { background: var(--background); border-bottom: 1px solid #b695633b; }
+.location-icon { color: #a88755; margin: 0 auto 18px; }
+.map-panel { max-width: 640px; margin: 0 auto 26px; border: 1px solid #b6956370; padding: 5px; background: #fffaf3; }
+.map-panel iframe { display: block; width: 100%; height: clamp(240px, 45vw, 350px); border: 0; }
+.rsvp-section { background: #f1e9db; }
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.submit-button:disabled { opacity: .6; cursor: wait; }
+
+/* Bilingual edition — warm stationery, botanical accents, no changes to card pixels. */
+.language-bar { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; justify-content: flex-end; padding: 16px clamp(14px,4vw,44px); pointer-events: none; }
+.language-switch { display: inline-flex; border: 1px solid #681d3080; border-radius: 999px; background: #fffaf0b5; padding: 3px; pointer-events: auto; }
+.language-switch button { border: 0; border-radius: 999px; padding: 8px 15px; color: var(--burgundy); background: transparent; font: inherit; font-size: 13px; cursor: pointer; }
+.language-switch button[aria-pressed="true"] { background: var(--burgundy); color: #fff8ee; }
+.language-switch button:focus-visible { outline: 2px solid #a88755; outline-offset: 2px; }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding: 62px 0 14px; background: radial-gradient(ellipse at 48% 43%, #fffaf0 0%, #f6ecdd 54%, #e7d5bd 100%); }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: url('assets/images/paper-grain.svg'); opacity: .29; pointer-events: none; }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: url('assets/images/flower-top.png') -42px -22px / clamp(150px,27vw,370px) auto no-repeat, url('assets/images/flower-bottom.png') right -35px bottom -35px / clamp(150px,25vw,330px) auto no-repeat; opacity: .12; pointer-events: none; }
+.invitation-scene { width: min(90vw, 540px, 48svh); }
+.envelope-stage { filter: drop-shadow(0 15px 18px #53231826); }
+.hero-monogram { position: absolute; top: 21%; left: 50%; transform: translateX(-50%); color: #681d30; font-size: clamp(35px,7vw,62px); letter-spacing: .13em; white-space: nowrap; pointer-events: none; transition: opacity .5s ease; }
+.hero-monogram i { color: #a88755; font-size: .65em; font-weight: normal; }
+.hero-monogram span { display: block; font-size: 11px; letter-spacing: .28em; margin-top: 10px; }
+.invitation-scene:has(.unsealed) .hero-monogram { opacity: 0; }
+.scroll-cue { font-size: 13px; line-height: 1.5; max-width: 95%; padding: 9px 10px 4px; letter-spacing: .015em; }
+.scroll-cue span { color: #8b623a; animation: swipe-cue 1.7s ease-in-out infinite; }
+@keyframes swipe-cue { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+.personal-note { color: var(--burgundy); font-size: 13px; line-height: 1.5; margin: -15px 0 25px; padding: 12px 8px; border-top: 1px solid #b6956350; border-bottom: 1px solid #b6956350; }
+html[lang="en"] .families { font-size: 2.32cqw; letter-spacing: .035em; }
+html[lang="en"] .closing-line { font-size: 3.05cqw; }
+html[lang="en"] .wedding-date { font-size: 3.85cqw; }
+html[lang="en"] .couple-link { font-size: 3.9cqw; }
+@media (max-width: 500px) { .hero { padding-top: 65px; } .invitation-scene { width: min(94vw, 540px, 49svh); } .hero-monogram { top: 22%; } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue span { animation: none; } .hero-monogram { transition: none; } }
+/* Prevent the original centered body rule from shrinking the full-width page. */
+body { display: block; place-items: normal; }
+main { width: 100%; }
+.hero-monogram { top: 31%; }
+@media (max-width: 500px) { .hero-monogram { top: 32%; } }
