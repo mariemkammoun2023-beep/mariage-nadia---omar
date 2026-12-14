@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Nadia &amp; Omar — 25 décembre 2026</title>
+<title>Omar &amp; Nadia — 25 décembre 2026</title>
 <link href="style.css" rel="stylesheet"/>
 <script defer="" src="config.js"></script>
 <script defer="" src="script.js"></script>
@@ -12,15 +12,15 @@
 <body><header class="language-bar"><nav aria-label="Langue / Language" class="language-switch"><button aria-pressed="true" data-lang="fr" lang="fr" type="button">Français</button><button aria-pressed="false" data-lang="en" lang="en" type="button">English</button></nav></header>
 <main>
 <section aria-label="Faire-part de mariage" class="hero">
-<div class="invitation-scene"><div aria-hidden="true" class="hero-monogram">N <i>&amp;</i> O<span>25 · 12 · 2026</span></div>
+<div class="invitation-scene"><div aria-hidden="true" class="hero-monogram">O <i>&amp;</i> N<span>25 · 12 · 2026</span><span class="hero-time" data-i18n="heroTime">À 16 h</span></div>
 <div class="envelope-stage" id="stage">
 <img alt="" class="envelope back" src="assets/images/envelope-back.png"/>
 <div class="paper">
 <img alt="" src="assets/images/paper.jpg"/>
 <section aria-hidden="true" class="invitation-text" id="invitation-text">
 <img alt="" class="botanical botanical-top" src="assets/images/flower-top.png"/>
-<p class="families" data-i18n="families">Avec les familles<br/>Daoud et Khemakhem</p>
-<h1 class="couple"><span class="name bride">Nadia</span><span class="couple-link"><span data-i18n="and">et</span></span><span class="name groom">Omar</span></h1>
+<p class="families" data-i18n="families">Avec les familles<br/>Khemakhem et Daoud</p>
+<h1 class="couple"><span class="name groom">Omar</span><span class="couple-link"><span data-i18n="and">et</span></span><span class="name bride">Nadia</span></h1>
 <p class="invitation-line" data-i18n="invite">Vous invitent à<br/>célébrer leur union</p>
 <p class="wedding-date"><time data-i18n="date" datetime="2026-12-25T16:00:00+01:00">Le 25 décembre 2026</time></p>
 <p class="wedding-details" data-i18n="details">À quatre heures de l’après-midi<br/>Salle des fêtes Mimosa<br/>Sfax</p>
@@ -36,12 +36,23 @@
 </div>
 <p data-i18n="hint" id="hint">Touchez le sceau pour ouvrir votre invitation</p>
 <button data-i18n="replay" hidden="" id="replay" type="button">Revoir l’ouverture</button>
-<a class="scroll-cue" data-i18n="scroll" hidden="" href="#countdown" id="scroll-cue">Glissez vers le haut ou faites défiler pour découvrir la suite <span aria-hidden="true">↓</span></a>
+<a class="scroll-cue" data-i18n="scroll" hidden="" href="#couple-story" id="scroll-cue">Glissez vers le haut ou faites défiler pour découvrir la suite <span aria-hidden="true">↓</span></a>
 </div>
 </section>
 <div hidden="" id="wedding-content">
+<section aria-labelledby="couple-story-heading" class="details-section couple-story" id="couple-story">
+<p class="eyebrow" data-i18n="storyEyebrow">Un nouveau chapitre</p>
+<h2 id="couple-story-heading" data-i18n="storyTitle">Le bonheur de se dire oui</h2>
+<figure class="couple-portrait">
+  <div class="portrait-placeholder" id="portrait-placeholder"><span>O <i>&amp;</i> N</span><small data-i18n="photoPlaceholder">Photo des mariés à ajouter</small></div>
+  <img id="couple-photo" src="assets/images/couple.jpg" alt="Omar et Nadia" hidden decoding="async"/>
+</figure>
+<p class="story-message" data-i18n="storyMessage">Une nouvelle page de notre histoire s’écrit, et nous sommes heureux de pouvoir la partager avec vous. Votre présence à nos côtés rendra cette journée encore plus précieuse.</p>
+<p class="story-signature">Omar <i>&amp;</i> Nadia</p>
+<a class="story-next" href="#countdown" data-i18n="storyNext">Le grand jour approche <span aria-hidden="true">↓</span></a>
+</section>
 <section aria-labelledby="countdown-heading" class="details-section countdown-section" id="countdown">
-<p class="eyebrow">Nadia &amp; Omar · 25.12.2026</p>
+<p class="eyebrow">Omar &amp; Nadia · 25.12.2026</p>
 <h2 data-i18n="countdown" id="countdown-heading">Le grand jour approche</h2>
 <p class="section-intro" data-i18n="countintro">Encore quelques instants avant de célébrer notre union à vos côtés.</p>
 <div aria-label="Temps restant avant le mariage" class="countdown-grid" id="countdown-clock" role="timer">
@@ -67,7 +78,7 @@
 <div class="rsvp-card">
 <p class="eyebrow">R.S.V.P.</p>
 <h2 data-i18n="rsvp" id="rsvp-heading">Serez-vous des nôtres ?</h2>
-<p class="section-intro" data-i18n="rsvpIntro">Merci de nous indiquer si vous pourrez partager ce moment avec nous.</p><p class="personal-note" data-i18n="personal">Invitation strictement personnelle, valable pour une seule personne.</p>
+<p class="section-intro" data-i18n="rsvpIntro">Merci de nous indiquer si vous pourrez partager ce moment avec nous.</p>
 <form id="rsvp-form" method="post"><input name="lang" type="hidden" value="fr"/>
 <div aria-hidden="true" class="honeypot"><label for="website">Ne pas remplir</label><input autocomplete="off" id="website" name="website" tabindex="-1"/></div>
 <label data-i18n="name" for="guest-name">Nom et prénom</label>
@@ -86,7 +97,7 @@
 </form>
 </div>
 </section>
-<footer class="wedding-footer"><p>Nadia <i>&amp;</i> Omar</p><span data-i18n="footer">25 décembre 2026</span></footer>
+<footer class="wedding-footer"><p>Omar <i>&amp;</i> Nadia</p><span data-i18n="footer">25 décembre 2026</span></footer>
 </div>
 </main>
 </body>

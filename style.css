@@ -43,8 +43,8 @@ body { margin: 0; min-height: 100svh; display: grid; place-items: center; backgr
 .families { top: 25.5%; font-size: 2.67cqw; }
 .couple { position: absolute; inset: 0; }
 .name { font-size: 5.65cqw; text-transform: uppercase; letter-spacing: .095em; line-height: 1; }
-.bride { top: 33%; }
-.groom { top: 44.5%; }
+.groom { top: 33%; }
+.bride { top: 44.5%; }
 .couple-link { top: 38.9%; display: flex; align-items: center; justify-content: center; gap: 3cqw; width: 44%; font-size: 5cqw; }
 .couple-link::before, .couple-link::after { content: ""; flex: 1; height: 1px; background: #52784b; }
 .couple-link span, .wedding-date, .closing-line { font-family: "Snell Roundhand", "Apple Chancery", "Segoe Script", "URW Chancery L", Z003, cursive; font-style: italic; font-weight: 400; }
@@ -77,9 +77,9 @@ body { display: block; }
 .families, .invitation-line, .wedding-details { width: 63%; }
 .botanical-top { top: 18%; width: 21%; --reveal-delay: 0ms; }
 .families { top: 26%; font-size: 2.5cqw; --reveal-delay: 250ms; }
-.bride { top: 33%; font-size: 5.7cqw; --reveal-delay: 550ms; }
+.groom { top: 33%; font-size: 5.7cqw; --reveal-delay: 550ms; }
 .couple-link { top: 39%; width: 39%; font-size: 4.6cqw; --reveal-delay: 850ms; }
-.groom { top: 45%; font-size: 5.7cqw; --reveal-delay: 1150ms; }
+.bride { top: 45%; font-size: 5.7cqw; --reveal-delay: 1150ms; }
 .invitation-line { top: 53%; font-size: 2.5cqw; --reveal-delay: 1450ms; }
 .wedding-date { top: 60%; font-size: 4.1cqw; --reveal-delay: 1750ms; }
 .wedding-details { top: 67.4%; font-size: 2.06cqw; --reveal-delay: 2050ms; }
@@ -156,7 +156,6 @@ body { display: block; }
 .scroll-cue { font-size: 13px; line-height: 1.5; max-width: 95%; padding: 9px 10px 4px; letter-spacing: .015em; }
 .scroll-cue span { color: #8b623a; animation: swipe-cue 1.7s ease-in-out infinite; }
 @keyframes swipe-cue { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-.personal-note { color: var(--burgundy); font-size: 13px; line-height: 1.5; margin: -15px 0 25px; padding: 12px 8px; border-top: 1px solid #b6956350; border-bottom: 1px solid #b6956350; }
 html[lang="en"] .families { font-size: 2.32cqw; letter-spacing: .035em; }
 html[lang="en"] .closing-line { font-size: 3.05cqw; }
 html[lang="en"] .wedding-date { font-size: 3.85cqw; }
@@ -168,3 +167,18 @@ body { display: block; place-items: normal; }
 main { width: 100%; }
 .hero-monogram { top: 31%; }
 @media (max-width: 500px) { .hero-monogram { top: 32%; } }
+
+/* Couple's portrait and note — same ivory, burgundy and antique-gold palette. */
+.hero-monogram .hero-time { margin-top: 7px; letter-spacing: .15em; font-size: 13px; }
+.couple-story { background: var(--background); border-top: 1px solid #b695633b; }
+.couple-portrait { max-width: 410px; width: 100%; margin: 32px auto; padding: 8px; border: 1px solid #b6956380; outline: 1px solid #b6956330; outline-offset: 5px; background: #fffaf0; }
+.couple-portrait img { display: block; width: 100%; max-height: 540px; object-fit: contain; }
+.couple-portrait [hidden] { display: none; }
+.portrait-placeholder { aspect-ratio: 4 / 5; display: grid; place-content: center; gap: 16px; background: radial-gradient(ellipse,#faf3e6,#e9dac3); }
+.portrait-placeholder span { font-size: clamp(32px,8vw,64px); letter-spacing: .08em; }
+.portrait-placeholder i, .story-signature i { color: #a88755; }
+.portrait-placeholder small { color: #785c3e; font-size: 12px; }
+.story-message { max-width: 480px; margin: 28px auto 16px; color: #6e5148; font-size: clamp(16px, 3vw, 19px); line-height: 1.85; }
+.story-signature { font-size: 25px; margin: 0 0 32px; font-style: italic; }
+.story-next { color: var(--burgundy); text-decoration: none; font-size: 13px; }
+.story-next span { display: block; margin-top: 8px; color: #a88755; font-size: 20px; }

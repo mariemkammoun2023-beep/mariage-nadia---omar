@@ -1,7 +1,7 @@
 const dictionary = {
   "families": {
-    "fr": "Avec les familles<br/>Daoud et Khemakhem",
-    "en": "Together with the<br>Daoud and Khemakhem families"
+    "fr": "Avec les familles<br/>Khemakhem et Daoud",
+    "en": "Together with the<br>Khemakhem and Daoud families"
   },
   "and": {
     "fr": "et",
@@ -91,10 +91,6 @@ const dictionary = {
     "fr": "Merci de nous indiquer si vous pourrez partager ce moment avec nous.",
     "en": "Please let us know whether you can share this special moment with us."
   },
-  "personal": {
-    "fr": "Invitation strictement personnelle, valable pour une seule personne.",
-    "en": "This invitation is strictly personal and valid for one person only."
-  },
   "name": {
     "fr": "Nom et prénom",
     "en": "Full name"
@@ -170,6 +166,38 @@ const dictionary = {
   "sending": {
     "fr": "Envoi de votre réponse…",
     "en": "Sending your reply…"
+  },
+  "heroTime": {
+    "fr": "À 16 h",
+    "en": "At 4 PM"
+  },
+  "storyEyebrow": {
+    "fr": "Un nouveau chapitre",
+    "en": "A new chapter"
+  },
+  "storyTitle": {
+    "fr": "Le bonheur de se dire oui",
+    "en": "The joy of saying I do"
+  },
+  "photoPlaceholder": {
+    "fr": "Photo des mariés à ajouter",
+    "en": "Couple’s photo to be added"
+  },
+  "storyMessage": {
+    "fr": "Une nouvelle page de notre histoire s’écrit, et nous sommes heureux de pouvoir la partager avec vous. Votre présence à nos côtés rendra cette journée encore plus précieuse.",
+    "en": "A new chapter of our story is beginning, and we are so happy to share it with you. Having you by our side will make this day even more precious."
+  },
+  "storyNext": {
+    "fr": "Le grand jour approche <span aria-hidden=\"true\">↓</span>",
+    "en": "The big day is approaching <span aria-hidden=\"true\">↓</span>"
+  },
+  "photoAlt": {
+    "fr": "Omar et Nadia",
+    "en": "Omar and Nadia"
+  },
+  "pageTitle": {
+    "fr": "Omar & Nadia — 25 décembre 2026",
+    "en": "Omar & Nadia — December 25, 2026"
   }
 };
 let language = "fr";
@@ -269,6 +297,8 @@ window.addEventListener('pageshow', () => { submitButton.disabled = false; });
 function applyLanguage(next) {
   language = next === 'en' ? 'en' : 'fr';
   document.documentElement.lang = language;
+  document.title = t('pageTitle');
+  document.getElementById('couple-photo').alt = t('photoAlt');
   document.querySelectorAll('[data-lang]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.lang === language)));
   document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
   document.querySelectorAll('[data-placeholder]').forEach(el => { el.placeholder = t(el.dataset.placeholder); });
@@ -285,3 +315,15 @@ function applyLanguage(next) {
 }
 document.querySelectorAll('[data-lang]').forEach(el => el.addEventListener('click', () => applyLanguage(el.dataset.lang)));
 applyLanguage(language);
+
+// Display the portrait only when a real photo has been added.
+const couplePhoto = document.getElementById('couple-photo');
+const portraitPlaceholder = document.getElementById('portrait-placeholder');
+function updatePortrait() {
+  const ready = couplePhoto.complete && couplePhoto.naturalWidth > 0;
+  couplePhoto.hidden = !ready;
+  portraitPlaceholder.hidden = ready;
+}
+couplePhoto.addEventListener('load', updatePortrait);
+couplePhoto.addEventListener('error', updatePortrait);
+updatePortrait();
